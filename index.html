@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>NJ Center — Fashion · Baby · Bites</title>
-  <meta name="description" content="NJ Center: one temple for every NJ house — NJ Fashion, NJ Baby and NJ Bites. A single storefront, one checkout, one admin.">
+  <title>NJ Center</title>
+  <meta name="description" content="NJ Center — every NJ store in one place. Browse the stores, add to cart and order in one checkout.">
   <meta name="theme-color" content="#0c0a07">
   <link rel="icon" href="assets/nj-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
-  <canvas id="scene" aria-label="3D marble temple of the NJ Center" role="img"></canvas>
+  <canvas id="scene" aria-label="NJ Center 3D hall of stores" role="img"></canvas>
   <div id="veil" aria-hidden="true"></div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -28,10 +28,17 @@
       <symbol id="ic-coffee" viewBox="0 0 24 24"><path d="M6 9h9v7a4.5 4.5 0 0 1-4.5 4.5A4.5 4.5 0 0 1 6 16z"/><path d="M15 10l4-3-3-4M15 12h3a2 2 0 0 1 0 4h-3"/></symbol>
       <symbol id="ic-honey" viewBox="0 0 24 24"><path d="M7 9h10v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M6 6h12v3H6zM10 13c1-1.2 2.5-1.2 2.5 0s1.5 1.2 2.5 0"/></symbol>
       <symbol id="ic-bag-ui" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+      <symbol id="ic-gift" viewBox="0 0 24 24"><path d="M4 10h16v10H4z"/><path d="M3 7h18v3H3zM12 7v13"/><path d="M12 7c-1-3-5-3-5-.5S10 7 12 7zm0 0c1-3 5-3 5-.5S14 7 12 7z"/></symbol>
+      <symbol id="ic-box" viewBox="0 0 24 24"><path d="M4 9l8-4 8 4v10l-8 4-8-4z"/><path d="M4 9l8 4 8-4M12 13v10"/></symbol>
+      <symbol id="ic-gem" viewBox="0 0 24 24"><path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9 4l-2 5 5 11 5-11-2-5"/></symbol>
+      <symbol id="ic-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></symbol>
+      <symbol id="ic-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8l7.2-4.4M8.4 13.2l7.2 4.4"/></symbol>
+      <symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 17h12l-1.6-2.4V10a4.4 4.4 0 0 0-8.8 0v4.6z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/></symbol>
     </defs>
   </svg>
 
   <section id="intro" class="intro">
+    <button id="langIntro" class="lang-inline" type="button" data-i18n="lang_switch" data-i18n-aria="lang_switch_aria" aria-label="Switch language to Arabic">العربية</button>
     <div class="intro-inner">
       <svg class="intro-mark" viewBox="0 0 120 120" aria-hidden="true">
         <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="1"/>
@@ -40,34 +47,34 @@
         <text x="60" y="72" text-anchor="middle" font-family="Georgia, serif" font-size="34" letter-spacing="4" fill="currentColor">NJ</text>
         <text x="60" y="88" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="6.5" letter-spacing="3.4" fill="currentColor" opacity="0.75">CENTER</text>
       </svg>
-      <p class="eyebrow">Fashion · Baby · Bites</p>
+      <p class="eyebrow" id="introTag">NJ Center</p>
       <h1>NJ <em>Center</em></h1>
-      <p class="intro-line">One temple. Three houses. Every NJ brand under a single roof.</p>
-      <button id="enterBtn" class="gold" type="button">Enter the temple</button>
-      <p class="intro-hint">Best with sound off — this one is all light.</p>
+      <p class="intro-line" data-i18n="intro_line">Every NJ store under one roof — browse the hall, pick a door and shop in one checkout.</p>
+      <button id="enterBtn" class="gold" type="button" data-i18n="enter">Enter</button>
     </div>
   </section>
 
   <header id="topbar" class="topbar" hidden>
     <button class="brandmark" id="homeLink" type="button">NJ<i>·</i>Center</button>
-    <nav class="houses" aria-label="Houses">
+    <nav class="houses" aria-label="Stores">
       <button type="button" data-brand="fashion">Fashion</button>
       <button type="button" data-brand="baby">Baby</button>
       <button type="button" data-brand="bites">Bites</button>
-      <button type="button" id="visitBtn">Visit</button>
+      <button type="button" id="visitBtn" data-i18n="visit">Visit</button>
     </nav>
+    <button id="langBtn" class="lang-btn" type="button" data-i18n="lang_switch" data-i18n-aria="lang_switch_aria" aria-label="Switch language to Arabic">العربية</button>
     <button id="cartBtn" class="pill" type="button">
       <svg class="ico" aria-hidden="true"><use href="#ic-bag-ui"/></svg>
-      <span>Cart</span><b id="cartCount">0</b>
+      <span data-i18n="cart">Cart</span><b id="cartCount">0</b>
     </button>
   </header>
 
-  <div id="hallHint" class="hall-hint" hidden><span>Click a hall</span> or choose a house above</div>
+  <div id="hallHint" class="hall-hint" hidden><span id="hintAction">Click a door</span> <span data-i18n="hint_tail">to open a store</span></div>
 
   <section id="brandPanel" class="brand-panel" hidden aria-live="polite">
     <div class="brand-hero" id="brandHero">
       <div class="brand-hero-shade"></div>
-      <button class="round" id="brandClose" type="button" aria-label="Back to the temple">←</button>
+      <button class="round" id="brandClose" type="button" aria-label="Back to the hall">←</button>
       <div class="brand-hero-copy">
         <p class="eyebrow" id="brandTag"></p>
         <h2 id="brandTitle"></h2>
@@ -76,35 +83,42 @@
     </div>
     <div class="brand-body">
       <div class="section-head">
-        <p class="eyebrow">The collection</p>
+        <p class="eyebrow" data-i18n="brand_collection">The collection</p>
         <p class="muted" id="brandCount"></p>
       </div>
       <div id="productGrid" class="product-grid"></div>
-      <p id="emptyGrid" class="empty" hidden>This house has no pieces yet. Add them from the admin.</p>
+      <p id="emptyGrid" class="empty" data-i18n="brand_empty" hidden>No products in this store yet — check back soon.</p>
     </div>
   </section>
 
   <aside id="cartDrawer" class="drawer" hidden aria-label="Cart">
     <div class="drawer-head">
       <div>
-        <p class="eyebrow">Your selection</p>
-        <h3>Cart</h3>
+        <p class="eyebrow" data-i18n="cart_eyebrow">Your selection</p>
+        <h3 data-i18n="cart">Cart</h3>
       </div>
       <button class="round" id="cartClose" type="button" aria-label="Close cart">×</button>
     </div>
     <div id="cartItems" class="cart-items"></div>
-    <p id="cartEmpty" class="empty">Your cart is empty. The temple awaits.</p>
+    <p id="cartEmpty" class="empty" data-i18n="cart_empty">Your cart is empty.</p>
     <div class="cart-foot">
-      <div class="cart-line"><span>Subtotal</span><b id="cartTotal">0.000 BHD</b></div>
+      <div class="cart-lines">
+        <div class="cart-line"><span data-i18n="subtotal">Subtotal</span><b id="cartSubtotal">0.000 BHD</b></div>
+        <div class="cart-line"><span data-i18n="delivery">Delivery</span><b id="cartDelivery">Free</b></div>
+        <div class="cart-line cart-grand"><span data-i18n="total">Total</span><b id="cartTotal">0.000 BHD</b></div>
+      </div>
       <form id="checkoutForm" autocomplete="on">
         <div class="field-row">
-          <label>Name<input id="coName" name="name" required maxlength="60" placeholder="Your name"></label>
-          <label>Phone<input id="coPhone" name="tel" required maxlength="24" placeholder="+973 …" inputmode="tel"></label>
+          <label><span data-i18n="checkout_name">Name</span><input id="coName" name="name" required maxlength="60" placeholder="Your name" data-i18n-ph="ph_name"></label>
+          <label><span data-i18n="checkout_phone">Phone</span><input id="coPhone" name="tel" required maxlength="24" placeholder="+973 …" inputmode="tel" data-i18n-ph="ph_phone"></label>
         </div>
-        <label>Area / delivery note<input id="coArea" name="area" maxlength="120" placeholder="Area, building, or pickup"></label>
-        <label>Order note<textarea id="coNote" name="note" rows="2" maxlength="240" placeholder="Anything we should know?"></textarea></label>
-        <button class="gold" type="submit" id="placeOrder">Place order</button>
-        <p class="form-note" id="checkoutNote">One order, one login-free checkout — spanning all three houses.</p>
+        <div class="field-row">
+          <label><span data-i18n="checkout_email">Email (optional)</span><input id="coEmail" name="email" type="email" maxlength="120" placeholder="you@example.com" autocomplete="email" data-i18n-ph="ph_email"></label>
+          <label><span data-i18n="checkout_area">Area / delivery note</span><input id="coArea" name="area" maxlength="120" placeholder="Area, building, or pickup" data-i18n-ph="ph_area"></label>
+        </div>
+        <label><span data-i18n="checkout_note_label">Order note</span><textarea id="coNote" name="note" rows="2" maxlength="240" placeholder="Anything we should know?" data-i18n-ph="ph_note"></textarea></label>
+        <button class="gold" type="submit" id="placeOrder" data-i18n="place_order">Place order</button>
+        <p class="form-note" id="checkoutNote">One order across all stores. No account needed — the team will call to confirm.</p>
       </form>
     </div>
   </aside>
@@ -112,14 +126,24 @@
   <div id="gate" class="modal" hidden>
     <div class="modal-card">
       <button class="x" type="button" data-close="gate" aria-label="Close">×</button>
-      <p class="eyebrow">NJ Center</p>
-      <h3>Admin access</h3>
-      <p class="muted small">One account manages every house — products, orders and settings.</p>
+      <p class="eyebrow" data-i18n="admin_eyebrow">NJ Center</p>
+      <h3 id="gateTitle">Admin sign in</h3>
+      <p class="muted small" id="gateHint">Manage stores, products and orders.</p>
       <form id="loginForm">
-        <label>Username<input id="loginUser" value="admin" autocomplete="username" required></label>
-        <label>Password<input id="loginPass" type="password" autocomplete="current-password" required></label>
-        <button class="gold" type="submit">Sign in</button>
+        <label><span data-i18n="gate_email">Email</span><input id="loginUser" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label id="setupPhone" hidden><span data-i18n="gate_wa_number">WhatsApp number for codes</span><input id="loginPhone" type="tel" autocomplete="tel" maxlength="24" placeholder="+973 3xxx xxxx"></label>
+        <label><span id="loginPassText" data-i18n="gate_password">Password</span><input id="loginPass" type="password" autocomplete="current-password" required></label>
+        <label id="setupConfirm" hidden><span data-i18n="gate_confirm">Confirm password</span><input id="loginPass2" type="password" autocomplete="new-password"></label>
+        <button class="gold" type="submit" id="gateSubmit" data-i18n="gate_btn_signin">Sign in</button>
         <p class="form-note" id="loginNote"></p>
+      </form>
+      <a id="demoLink" class="ghost small demo-link" href="?demo=1" hidden data-i18n="gate_demo_link">Open the preview demo</a>
+      <form id="codeForm" hidden>
+        <p class="muted small" id="codeHint"></p>
+        <label><span data-i18n="gate_code">6-digit code</span><input id="loginCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required></label>
+        <button class="gold" type="submit" id="verifyBtn" data-i18n="gate_btn_verify">Verify</button>
+        <button class="ghost small" type="button" id="resendCode" data-i18n="gate_btn_resend">Resend code</button>
+        <p class="form-note" id="codeNote"></p>
       </form>
     </div>
   </div>
@@ -127,60 +151,122 @@
   <div id="admin" class="admin" hidden>
     <header class="admin-head">
       <div>
-        <p class="eyebrow">NJ Center</p>
-        <h3>Admin</h3>
+        <p class="eyebrow" data-i18n="admin_eyebrow">NJ Center</p>
+        <h3 data-i18n="admin_title">Admin</h3>
       </div>
       <div class="admin-head-actions">
-        <button class="ghost small" id="adminLogout" type="button">Sign out</button>
-        <button class="round" id="adminClose" type="button" aria-label="Close admin">×</button>
+        <button class="bell-btn" id="bellBtn" type="button" data-i18n-aria="bell_aria" aria-label="Notifications">
+          <svg aria-hidden="true"><use href="#ic-bell"/></svg>
+          <b id="bellBadge" class="bell-badge" hidden>0</b>
+        </button>
+        <button class="ghost small" id="langAdmin" type="button" data-i18n="lang_switch" data-i18n-aria="lang_switch_aria">العربية</button>
+        <button class="ghost small" id="adminLogout" type="button" data-i18n="admin_signout">Sign out</button>
+        <button class="round" id="adminClose" type="button" aria-label="Close admin" data-i18n-aria="admin_close">×</button>
+      </div>
+      <div id="bellPanel" class="bell-panel" hidden>
+        <div class="bell-head">
+          <b data-i18n="bell_title">Needs your attention</b>
+          <button type="button" id="bellSeen" data-i18n="bell_mark_read">Mark all as read</button>
+        </div>
+        <div id="bellList" class="bell-list"></div>
       </div>
     </header>
     <nav class="tabs" aria-label="Admin sections">
-      <button type="button" data-tab="products" class="active">Products</button>
-      <button type="button" data-tab="orders">Orders <b id="orderBadge">0</b></button>
-      <button type="button" data-tab="settings">Settings</button>
+      <button type="button" data-tab="stores" class="active"><span data-i18n="tab_stores">Stores</span></button>
+      <button type="button" data-tab="products"><span data-i18n="tab_products">Products</span></button>
+      <button type="button" data-tab="orders"><span data-i18n="tab_orders">Orders</span> <b id="orderBadge">0</b></button>
+      <button type="button" data-tab="customers"><span data-i18n="tab_customers">Customers</span> <b id="customerBadge">0</b></button>
+      <button type="button" data-tab="analytics"><span data-i18n="tab_analytics">Analytics</span></button>
+      <button type="button" data-tab="settings"><span data-i18n="tab_settings">Settings</span></button>
     </nav>
     <main class="admin-main">
-      <section data-panel="products">
+      <section data-panel="stores">
         <div class="toolbar">
-          <label class="inline">House
+          <div>
+            <p class="eyebrow" data-i18n="stores_eyebrow">Doors in the hall</p>
+            <p class="muted small" data-i18n="stores_hint">Each store gets its own door. Add as many stores as you like.</p>
+          </div>
+          <button class="gold small" id="addStore" type="button" data-i18n="add_store">+ Add store</button>
+        </div>
+        <div id="adminStores" class="admin-products"></div>
+      </section>
+      <section data-panel="products" hidden>
+        <div class="toolbar">
+          <label class="inline"><span data-i18n="prod_store">Store</span>
             <select id="adminBrandFilter">
-              <option value="all">All houses</option>
-              <option value="fashion">NJ Fashion</option>
-              <option value="baby">NJ Baby</option>
-              <option value="bites">NJ Bites</option>
+              <option value="all">All stores</option>
             </select>
           </label>
-          <button class="gold small" id="addProduct" type="button">+ Add product</button>
+          <button class="gold small" id="addProduct" type="button" data-i18n="add_product">+ Add product</button>
         </div>
         <div id="adminProducts" class="admin-products"></div>
       </section>
       <section data-panel="orders" hidden>
-        <div class="section-head tight"><p class="eyebrow">Placed orders</p><p class="muted small" id="orderSummary"></p></div>
+        <div class="section-head tight"><p class="eyebrow" data-i18n="orders_eyebrow">Placed orders</p><p class="muted small" id="orderSummary"></p></div>
         <div id="adminOrders" class="admin-orders"></div>
       </section>
+      <section data-panel="customers" hidden>
+        <div class="section-head tight"><p class="eyebrow" data-i18n="customers_eyebrow">Customers</p><p class="muted small" id="customerSummary"></p></div>
+        <div id="adminCustomers" class="admin-products"></div>
+      </section>
+      <section data-panel="analytics" hidden>
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow" data-i18n="analytics_eyebrow">Sales &amp; store analytics</p>
+            <p class="muted small" data-i18n="analytics_hint">Track sales month by month, download a detailed PDF, and delete old months to save Firebase storage.</p>
+          </div>
+          <button class="gold small" id="analyticsPdfAll" type="button" data-i18n="analytics_pdf_all">Download all months PDF</button>
+        </div>
+        <div id="analyticsCards" class="stat-cards"></div>
+        <div class="analytics-block">
+          <p class="eyebrow spaced" data-i18n="analytics_months">Month by month</p>
+          <div id="analyticsMonths" class="table-wrap"></div>
+        </div>
+        <div class="analytics-block">
+          <p class="eyebrow spaced" data-i18n="analytics_stores">Sales by store</p>
+          <div id="analyticsStores" class="table-wrap"></div>
+        </div>
+      </section>
       <section data-panel="settings" hidden>
-        <form id="settingsForm" class="settings-form">
+        <form id="settingsForm" class="settings-form" novalidate>
+          <p class="eyebrow spaced" data-i18n="settings_visit">Visit details</p>
           <div class="field-row">
-            <label>WhatsApp number<input id="setWhatsapp" placeholder="+973 3xxx xxxx"></label>
-            <label>Phone<input id="setPhone" placeholder="+973 …"></label>
+            <label><span data-i18n="set_address">Address</span><input id="setAddress" placeholder="Manama · Bahrain" data-i18n-ph="ph_address"></label>
+            <label><span data-i18n="set_address_ar">Address (Arabic)</span><input id="setAddressAr" dir="rtl" placeholder="المنامة · البحرين"></label>
           </div>
           <div class="field-row">
-            <label>Email<input id="setEmail" type="email" placeholder="hello@…"></label>
-            <label>Instagram<input id="setInstagram" placeholder="@njcenter"></label>
+            <label><span data-i18n="set_hours">Opening hours</span><input id="setHours" placeholder="Daily · 10:00 – 22:00" data-i18n-ph="ph_hours"></label>
+            <label><span data-i18n="set_hours_ar">Opening hours (Arabic)</span><input id="setHoursAr" dir="rtl" placeholder="يوميًا · 10:00 – 22:00"></label>
           </div>
-          <label>Address<input id="setAddress" placeholder="Manama · Bahrain"></label>
-          <label>Opening hours<input id="setHours" placeholder="Daily · 10:00 – 22:00"></label>
-          <button class="gold small" type="submit">Save settings</button>
+          <label><span data-i18n="set_map">Google Maps link</span><input id="setMapUrl" type="text" inputmode="url" placeholder="https://maps.google.com/…"></label>
+          <p class="form-note" data-i18n="set_map_hint">Customers tap “Open in Google Maps” in Visit to get directions. Leave it empty to hide the button.</p>
+          <div class="phone-list-wrap">
+            <span class="field-label" data-i18n="set_phones">Phone numbers</span>
+            <div id="setPhones" class="phone-list"></div>
+            <button type="button" class="ghost small" id="addSetPhone" data-i18n="set_add_phone">+ Add phone number</button>
+          </div>
+          <p class="eyebrow spaced" data-i18n="set_contact">Contact &amp; social</p>
+          <div class="field-row">
+            <label><span data-i18n="set_whatsapp">WhatsApp number</span><input id="setWhatsapp" placeholder="+973 3xxx xxxx"></label>
+            <label><span data-i18n="set_email">Email</span><input id="setEmail" type="email" placeholder="hello@…" data-i18n-ph="ph_email_input"></label>
+          </div>
+          <label><span data-i18n="set_instagram">Instagram</span><input id="setInstagram" placeholder="@njcenter" data-i18n-ph="ph_instagram"></label>
+          <p class="eyebrow spaced" data-i18n="set_delivery_sale">Delivery &amp; sales</p>
+          <div class="field-row">
+            <label><span data-i18n="set_delivery_fee">Delivery fee (BHD)</span><input id="setDeliveryFee" type="number" min="0" step="0.001" placeholder="0.000"></label>
+            <label><span data-i18n="set_all_sale">All-stores sale (%)</span><input id="setAllSale" type="number" min="0" max="90" step="1" placeholder="0"></label>
+          </div>
+          <p class="form-note" data-i18n="set_delivery_hint">Set the delivery fee to 0 for free delivery. The all-stores sale applies to every product that has no product sale price and whose store has no store sale. Existing orders keep the prices they were placed with.</p>
+          <button class="gold small" type="submit" data-i18n="settings_save">Save settings</button>
           <p class="form-note" id="settingsNote"></p>
         </form>
         <form id="passwordForm" class="settings-form">
-          <p class="eyebrow spaced">Change admin password</p>
+          <p class="eyebrow spaced" data-i18n="pw_title">Change admin password</p>
           <div class="field-row">
-            <label>Current password<input id="pwCurrent" type="password" autocomplete="current-password"></label>
-            <label>New password<input id="pwNew" type="password" minlength="8" autocomplete="new-password"></label>
+            <label><span data-i18n="pw_current">Current password</span><input id="pwCurrent" type="password" autocomplete="current-password"></label>
+            <label><span data-i18n="pw_new">New password</span><input id="pwNew" type="password" minlength="8" autocomplete="new-password"></label>
           </div>
-          <button class="ghost small" type="submit">Update password</button>
+          <button class="ghost small" type="submit" data-i18n="pw_update">Update password</button>
           <p class="form-note" id="passwordNote"></p>
         </form>
       </section>
@@ -190,58 +276,101 @@
   <div id="productEditor" class="modal" hidden>
     <div class="modal-card wide">
       <button class="x" type="button" data-close="productEditor" aria-label="Close">×</button>
-      <p class="eyebrow">Catalogue</p>
+      <p class="eyebrow" data-i18n="editor_product_eyebrow">Catalogue</p>
       <h3 id="editorTitle">Add product</h3>
-      <form id="productForm">
+      <form id="productForm" novalidate>
         <input type="hidden" id="prodId">
         <div class="field-row">
-          <label>Name<input id="prodName" required maxlength="60"></label>
-          <label>House
-            <select id="prodBrand">
-              <option value="fashion">NJ Fashion</option>
-              <option value="baby">NJ Baby</option>
-              <option value="bites">NJ Bites</option>
-            </select>
-          </label>
+          <label><span data-i18n="prod_name_en">Name (English)</span><input id="prodName" required maxlength="60"></label>
+          <label><span data-i18n="prod_name_ar">Name (Arabic)</span><input id="prodNameAr" dir="rtl" required maxlength="60"></label>
         </div>
         <div class="field-row">
-          <label>Price (BHD)<input id="prodPrice" type="number" min="0" step="0.001" required placeholder="0.000"></label>
-          <label>Badge<input id="prodTag" maxlength="18" placeholder="New · Best seller"></label>
+          <label><span data-i18n="prod_store">Store</span><select id="prodBrand"></select></label>
+          <label><span data-i18n="prod_price">Price (BHD)</span><input id="prodPrice" type="number" min="0" step="0.001" required placeholder="0.000"></label>
         </div>
-        <label>Description<textarea id="prodDesc" rows="2" maxlength="160"></textarea></label>
         <div class="field-row">
-          <label>Art
-            <select id="prodIcon"></select>
-          </label>
-          <label>Image URL (optional)<input id="prodImage" placeholder="https://…"></label>
+          <label><span data-i18n="prod_sale_price">Sale price (BHD, optional)</span><input id="prodSalePrice" type="number" min="0" step="0.001" placeholder="0.000"></label>
+          <label><span data-i18n="prod_tag_en">Badge (English)</span><input id="prodTag" maxlength="18" placeholder="New · Best seller" data-i18n-ph="ph_prod_tag"></label>
         </div>
-        <label class="check"><input id="prodFeatured" type="checkbox"> Feature first in the house</label>
-        <button class="gold" type="submit">Save product</button>
+        <label><span data-i18n="prod_tag_ar">Badge (Arabic)</span><input id="prodTagAr" dir="rtl" maxlength="18" placeholder="جديد · الأكثر مبيعًا" data-i18n-ph="ph_prod_tag"></label>
+        <p class="form-note" data-i18n="prod_sale_hint">Leave the sale price empty for no product discount. Customers see the original price crossed out next to the sale price.</p>
+        <label><span data-i18n="prod_desc_en">Description (English)</span><textarea id="prodDesc" rows="2" maxlength="160"></textarea></label>
+        <label><span data-i18n="prod_desc_ar">Description (Arabic)</span><textarea id="prodDescAr" dir="rtl" rows="2" maxlength="160"></textarea></label>
+        <div class="field-row">
+          <label><span data-i18n="prod_art">Art</span><select id="prodIcon"></select></label>
+          <label><span data-i18n="prod_image">Image URL (optional)</span><input id="prodImage" placeholder="https://…"></label>
+        </div>
+        <label class="check"><input id="prodFeatured" type="checkbox"> <span data-i18n="prod_featured">Pin to the top of this store</span></label>
+        <button class="gold" type="submit" data-i18n="save_product">Save product</button>
         <p class="form-note" id="productNote"></p>
       </form>
+    </div>
+  </div>
+
+  <div id="storeEditor" class="modal" hidden>
+    <div class="modal-card wide">
+      <button class="x" type="button" data-close="storeEditor" aria-label="Close">×</button>
+      <p class="eyebrow" data-i18n="editor_store_eyebrow">Stores</p>
+      <h3 id="storeEditorTitle">Add store</h3>
+      <form id="storeForm" novalidate>
+        <input type="hidden" id="storeId">
+        <div class="field-row">
+          <label><span data-i18n="store_name_en">Store name (English)</span><input id="storeName" required maxlength="40" placeholder="NJ Home" data-i18n-ph="ph_store_name"></label>
+          <label><span data-i18n="store_name_ar">Store name (Arabic)</span><input id="storeNameAr" dir="rtl" required maxlength="40" placeholder="NJ هوم"></label>
+        </div>
+        <div class="field-row">
+          <label><span data-i18n="store_tag_en">Tagline (English)</span><input id="storeTag" maxlength="70" placeholder="Candles · Decor · Gifts" data-i18n-ph="ph_store_tag"></label>
+          <label><span data-i18n="store_tag_ar">Tagline (Arabic)</span><input id="storeTagAr" dir="rtl" maxlength="70" placeholder="شموع · ديكور · هدايا"></label>
+        </div>
+        <label><span data-i18n="store_line_en">Description (English)</span><textarea id="storeLine" rows="2" maxlength="180" placeholder="One line shown at the top of the store." data-i18n-ph="ph_store_line"></textarea></label>
+        <label><span data-i18n="store_line_ar">Description (Arabic)</span><textarea id="storeLineAr" dir="rtl" rows="2" maxlength="180" placeholder="سطر واحد يظهر أعلى صفحة المتجر."></textarea></label>
+        <div class="field-row">
+          <label><span data-i18n="store_sale_label">Store sale (% off, 0 = none)</span><input id="storeSale" type="number" min="0" max="90" step="1" placeholder="0"></label>
+          <label><span data-i18n="store_accent">Accent colour</span><input id="storeAccent" type="color" value="#e7c66d"></label>
+        </div>
+        <p class="form-note" data-i18n="store_sale_hint">Applies to every product in this store that has no product sale price of its own. Set 0 for no store sale.</p>
+        <label><span data-i18n="store_hero">Cover image URL (optional)</span><input id="storeHero" placeholder="assets/cover.jpg or https://…" data-i18n-ph="ph_store_hero"></label>
+        <button class="gold" type="submit" data-i18n="save_store">Save store</button>
+        <p class="form-note" id="storeNote"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="receiptModal" class="modal" hidden>
+    <div class="modal-card wide receipt-card">
+      <button class="x" type="button" data-close="receiptModal" aria-label="Close">×</button>
+      <p class="eyebrow" data-i18n="receipt_eyebrow">Receipt</p>
+      <h3 data-i18n="receipt_title">Order receipt</h3>
+      <div id="receiptBody" class="receipt-body"></div>
+      <div class="receipt-actions">
+        <button class="gold small" id="receiptPrint" type="button" data-i18n="receipt_print">Print / Save as PDF</button>
+      </div>
     </div>
   </div>
 
   <div id="visitModal" class="modal" hidden>
     <div class="modal-card">
       <button class="x" type="button" data-close="visitModal" aria-label="Close">×</button>
-      <p class="eyebrow">Visit</p>
+      <p class="eyebrow" data-i18n="visit">Visit</p>
       <h3>NJ Center</h3>
       <dl class="visit-list" id="visitList"></dl>
-      <p class="muted small">One temple, one team — for fashion, baby and bites.</p>
+      <a id="visitMap" class="gold small visit-map" target="_blank" rel="noopener" hidden data-i18n="visit_map">Open in Google Maps</a>
+      <p class="muted small" data-i18n="visit_foot">Every store, one team.</p>
     </div>
   </div>
 
   <footer id="footer" class="footer" hidden>
-    <span>NJ Center · Manama, Bahrain</span>
+    <span id="footerLabel">NJ Center · Manama, Bahrain</span>
     <span class="footer-right">
-      <button type="button" id="visitFooter">Visit</button>
+      <button type="button" id="visitFooter" data-i18n="visit">Visit</button>
+      <button type="button" id="langFoot" data-i18n="lang_switch">العربية</button>
       <button type="button" id="adminLink">Admin</button>
     </span>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="printArea" class="print-area" aria-hidden="true"></div>
 
-  <script type="module" src="app.js?v=2"></script>
+  <script type="module" src="app.js?v=12"></script>
 </body>
 </html>
